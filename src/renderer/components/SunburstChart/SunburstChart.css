@@ -1,0 +1,229 @@
+.sunburst-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.sunburst-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.sunburst-arc {
+    cursor: pointer;
+    transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.center-circle {
+    pointer-events: none;
+}
+
+.sunburst-loading,
+.sunburst-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+}
+
+.loading-rings {
+    position: relative;
+    width: 140px;
+    height: 70px;
+}
+
+.ring {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform-origin: bottom center;
+    border: 2px solid;
+    border-radius: 100px 100px 0 0;
+    animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.ring-1 {
+    width: 140px;
+    height: 70px;
+    margin-left: -70px;
+    border-color: rgba(74, 158, 255, 0.6);
+    animation-delay: 0s;
+}
+
+.ring-2 {
+    width: 100px;
+    height: 50px;
+    margin-left: -50px;
+    border-color: rgba(74, 158, 255, 0.4);
+    animation-delay: 0.15s;
+}
+
+.ring-3 {
+    width: 60px;
+    height: 30px;
+    margin-left: -30px;
+    border-color: rgba(74, 158, 255, 0.25);
+    animation-delay: 0.3s;
+}
+
+@keyframes pulse-ring {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Tooltip */
+.arc-tooltip {
+    position: fixed;
+    background: rgba(20, 20, 25, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(74, 158, 255, 0.3);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    z-index: 1000;
+    white-space: nowrap;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: tooltipFade 100ms ease;
+}
+
+@keyframes tooltipFade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pinned indicator */
+.pinned-indicator {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(74, 158, 255, 0.15);
+    border: 1px solid rgba(74, 158, 255, 0.3);
+    border-radius: 20px;
+    font-size: 12px;
+    color: #4A9EFF;
+    cursor: pointer;
+    transition: all 120ms ease;
+    z-index: 10;
+}
+
+.pinned-indicator:hover {
+    background: rgba(74, 158, 255, 0.25);
+}
+
+.pinned-indicator svg {
+    width: 12px;
+    height: 12px;
+}
+
+.pinned-indicator .unpin-hint {
+    font-size: 10px;
+    color: rgba(74, 158, 255, 0.6);
+    margin-left: 4px;
+}
+
+/* Context menu */
+.context-menu {
+    position: fixed;
+    background: rgba(30, 30, 35, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    padding: 4px;
+    min-width: 180px;
+    z-index: 1000;
+    animation: menuFade 100ms ease;
+}
+
+.context-menu-header {
+    padding: 8px 12px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.context-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-family);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 100ms ease;
+}
+
+.context-menu button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.context-menu button.danger {
+    color: #FF6B6B;
+}
+
+.context-menu button.danger:hover {
+    background: rgba(255, 107, 107, 0.12);
+}
+
+.context-menu button svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+@keyframes menuFade {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A9EFF" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#4A9EFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#4A9EFF" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Rounded square background matching app theme -->
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="#0a0a0f"/>
+  
+  <!-- Three semi-circular arcs opening upward -->
+  <g transform="translate(256, 340)">
+    <!-- Outer ring -->
+    <path 
+      d="M -180 0 A 180 180 0 0 1 180 0" 
+      fill="none" 
+      stroke="url(#ringGrad)" 
+      stroke-width="28"
+      stroke-linecap="round"
+      opacity="0.5"
+    />
+    <!-- Middle ring -->
+    <path 
+      d="M -120 0 A 120 120 0 0 1 120 0" 
+      fill="none" 
+      stroke="url(#ringGrad)" 
+      stroke-width="28"
+      stroke-linecap="round"
+      opacity="0.7"
+    />
+    <!-- Inner ring -->
+    <path 
+      d="M -60 0 A 60 60 0 0 1 60 0" 
+      fill="none" 
+      stroke="url(#ringGrad)" 
+      stroke-width="28"
+      stroke-linecap="round"
+      opacity="1"
+    />
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+appId: com.brandonmardis.clarityscanner
+productName: Clarity Scanner
+copyright: Copyright © 2025 Brandon Mardis
+artifactName: Clarity_Scanner_Setup_${version}.${ext}
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - package.json
+
+extraResources:
+  - from: assets
+    to: assets
+
+win:
+  target: nsis
+  icon: assets/icon.ico
+  signAndEditExecutable: true
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Clarity Scanner
+  uninstallDisplayName: Clarity Scanner
+  runAfterFinish: true
